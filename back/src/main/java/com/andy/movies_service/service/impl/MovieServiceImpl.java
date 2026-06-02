@@ -2,15 +2,12 @@ package com.andy.movies_service.service.impl;
 
 import com.andy.movies_service.dto.*;
 import com.andy.movies_service.entity.Movie;
-import com.andy.movies_service.entity.User;
 import com.andy.movies_service.exception.ResourceNotFoundException;
 import com.andy.movies_service.repository.MoviesRepository;
-import com.andy.movies_service.repository.UserRepository;
 import com.andy.movies_service.service.MoviesService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -19,7 +16,6 @@ import java.util.stream.Collectors;
 public class MovieServiceImpl implements MoviesService {
 
     private final MoviesRepository moviesRepository;
-    private final UserRepository userRepository;
 
     @Override
     public Set<MovieDtoRes> getAll() {

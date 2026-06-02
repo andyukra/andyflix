@@ -16,13 +16,7 @@ public record MovieDtoReq(
 
         @NotBlank(message = "Falta el link de la imágen")
         @Size(min = 10, max = 350, message = "Mínimo 10 caractéres y máximo 150 imágen")
-        @Pattern(
-                regexp = "(jpg|jpeg|png|webp|avif|bmp)$",
-                flags = Pattern.Flag.CASE_INSENSITIVE,
-                message = "El link de la imágen es inválido"
-        )
         String image,
-
 
         LocalDate release,
 
