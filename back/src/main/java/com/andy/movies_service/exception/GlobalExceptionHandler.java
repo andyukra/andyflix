@@ -77,4 +77,25 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(404).body(error);
     }
 
+    @ExceptionHandler(UsernameNotFoundException.class)
+    public ResponseEntity<ErrorDto> argumentNoValidJson(UsernameNotFoundException ex, WebRequest request) {
+        ErrorDto error = new ErrorDto(
+                LocalDateTime.now(),
+                404,
+                ex.getMessage(),
+                request.getDescription(false)
+        );
+        return ResponseEntity.status(404).body(error);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorDto> handleException(Exception ex, WebRequest request) {
+        ErrorDto error = new ErrorDto(
+                LocalDateTime.now(),
+                500,
+                "Ha ocurrido un error en el servidor",
+                request.getDescription(false)
+        );
+        return ResponseEntity.status(500).body(error);
+    }
 }

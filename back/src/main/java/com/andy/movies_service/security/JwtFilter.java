@@ -14,6 +14,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+//import org.springframework.web.servlet.HandlerExceptionResolver;
 
 import java.io.IOException;
 import java.util.Map;
@@ -24,6 +25,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtUtils jwtUtils;
     private final UserDetailsService userDetailsService;
+    //private final HandlerExceptionResolver resolver;
 
     @Override
     @NullMarked
@@ -45,8 +47,20 @@ public class JwtFilter extends OncePerRequestFilter {
         //EXTRACT TOKEN, USERNAME, SEARCH ON DB, VALIDATE
         String token = authorization.substring(7);
         Map<String, Object> claims = jwtUtils.extractClaims(token);
-        UserDetails user = userDetailsService.loadUserByUsername(claims.get("username").toString());
-        if(user.getUsername().isBlank() || jwtUtils.isTokenExpired(token)) {
+        String username = claims.get("username").toString();
+        if(username.isBlank()) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+        UserDetails user;
+        try {
+            user = userDetailsService.loadUserByUsername(username);
+        } catch(Exception ex) {
+            //resolver.resolveException(request, response, null, ex);
+            filterChain.doFilter(request, response);
+            return;
+        }
+        if(jwtUtils.isTokenExpired(token)) {
             filterChain.doFilter(request, response);
             return;
         }
